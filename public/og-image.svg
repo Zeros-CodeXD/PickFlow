@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080a0f"/>
+      <stop offset="100%" stop-color="#0d1220"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- Header Badge & Title -->
+  <rect x="80" y="64" width="196" height="36" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="178" y="87" text-anchor="middle" fill="#7dd3fc" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">ZERO BACKEND</text>
+
+  <text x="80" y="166" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">PickFlow</text>
+  <text x="80" y="212" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="500">Pairwise Decision &amp; Priority Engine — rank 3–16 choices in seconds.</text>
+
+  <!-- Stylized Progress Bar -->
+  <rect x="80" y="246" width="1040" height="8" rx="4" fill="#1e293b"/>
+  <rect x="80" y="246" width="640" height="8" rx="4" fill="url(#barGrad)"/>
+
+  <!-- Card A -->
+  <rect x="80" y="290" width="490" height="260" rx="24" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="116" y="324" width="112" height="32" rx="8" fill="#38bdf8" fill-opacity="0.16"/>
+  <text x="172" y="346" text-anchor="middle" fill="#7dd3fc" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">OPTION A</text>
+  <text x="116" y="424" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="700">Ship Core Flow First</text>
+  <text x="116" y="508" fill="#7dd3fc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600">Tap to prioritize →</text>
+
+  <!-- VS Pill -->
+  <circle cx="600" cy="420" r="34" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="427" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">VS</text>
+
+  <!-- Card B -->
+  <rect x="630" y="290" width="490" height="260" rx="24" fill="#191229" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="666" y="324" width="112" height="32" rx="8" fill="#a78bfa" fill-opacity="0.16"/>
+  <text x="722" y="346" text-anchor="middle" fill="#c4b5fd" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">OPTION B</text>
+  <text x="666" y="424" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="700">Polish Edge Cases</text>
+  <text x="666" y="508" fill="#c4b5fd" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600">Tap to prioritize →</text>
+</svg>

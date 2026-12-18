@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --pf-bg: #080a0f;
+  --pf-surface: #11151f;
+  --pf-card-a: #121a2b;
+  --pf-card-b: #1b1426;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--pf-bg);
+  color: #f8fafc;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.arena-shell {
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior-y: contain;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Show desktop keybind hints only on fine-pointer devices */
+.kbd-hint {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .kbd-hint {
+    display: inline-flex;
+  }
+}
+
+/* Button press and toast transitions */
+.pf-card {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 140ms ease;
+  will-change: transform, opacity;
+}
+
+.pf-card:active {
+  transform: scale(0.985);
+}
+
+.pf-toast {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-card,
+  .pf-toast {
+    transition: none;
+  }
+
+  .pf-card:active {
+    transform: none;
+  }
+}
