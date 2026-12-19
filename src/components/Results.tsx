@@ -1,5 +1,6 @@
 import { computeSavings } from '../engine/mergeRank.ts';
 import { copyToClipboard, encodeShareHash, shareOrCopyText } from '../engine/shareCodec.ts';
+import { BrandMark, CopyIcon, RestartIcon, ShareIcon, TrophyIcon, UndoIcon } from './Icons.tsx';
 
 export interface ResultsViewData {
   readonly title: string;
@@ -83,23 +84,34 @@ export function Results({
     }
   };
 
+  const rankBadgeClass = (position: number): string => {
+    if (position === 0) return 'bg-emerald-400/20 text-emerald-200 ring-1 ring-emerald-400/35';
+    if (position === 1) return 'bg-teal-400/15 text-teal-200 ring-1 ring-teal-400/30';
+    if (position === 2) return 'bg-indigo-400/15 text-indigo-200 ring-1 ring-indigo-400/30';
+    return 'bg-slate-800 text-slate-300';
+  };
+
   return (
-    <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col px-4 py-5 sm:px-6 sm:py-8">
-      <header className="mb-4 flex items-center justify-between gap-3">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-9">
+      <header className="mb-5 flex items-center gap-3">
+        <BrandMark className="h-9 w-9 shrink-0" />
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
-            {isSharedView ? 'Shared PickFlow Ranking' : 'Final Priority Ranking'}
+          <p className="text-xs font-medium text-indigo-300">
+            {isSharedView ? 'Shared PickFlow ranking' : 'Final priority ranking'}
           </p>
-          <h1 className="mt-0.5 truncate text-xl font-bold text-slate-50 sm:text-2xl">
+          <h1 className="truncate text-xl font-semibold text-slate-50 sm:text-2xl">
             {data.title || 'Ranked List'}
           </h1>
         </div>
       </header>
 
       {topItem && (
-        <section className="mb-4 rounded-2xl border border-emerald-500/35 bg-emerald-950/25 p-4 sm:p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">#1 Top Priority</p>
-          <p className="mt-1 min-w-0 break-words text-xl font-bold text-white sm:text-2xl">
+        <section className="mb-4 rounded-2xl border border-emerald-400/35 bg-gradient-to-r from-[#132924] to-[#17212b] p-4 sm:p-5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+            <TrophyIcon className="h-4 w-4" />
+            <span>Top Priority (#1)</span>
+          </div>
+          <p className="mt-1.5 min-w-0 break-words text-xl font-semibold text-white sm:text-2xl">
             {topItem}
           </p>
         </section>
@@ -107,19 +119,25 @@ export function Results({
 
       <section
         aria-label="Comparison efficiency stats"
-        className="mb-4 grid grid-cols-3 gap-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-3 text-center"
+        className="pf-panel mb-4 grid grid-cols-3 gap-2 rounded-2xl p-3.5 text-center"
       >
         <div>
           <p className="text-xs text-slate-400">Decisions</p>
-          <p className="mt-0.5 font-mono text-lg font-bold text-slate-50">{savings.comparisons}</p>
+          <p className="mt-0.5 text-lg font-semibold text-indigo-200 tabular-nums">
+            {savings.comparisons}
+          </p>
         </div>
         <div>
           <p className="text-xs text-slate-400">All-Pairs</p>
-          <p className="mt-0.5 font-mono text-lg font-bold text-slate-300">{savings.bruteForce}</p>
+          <p className="mt-0.5 text-lg font-semibold text-slate-200 tabular-nums">
+            {savings.bruteForce}
+          </p>
         </div>
         <div>
           <p className="text-xs text-slate-400">Saved</p>
-          <p className="mt-0.5 font-mono text-lg font-bold text-emerald-400">{savings.saved}</p>
+          <p className="mt-0.5 text-lg font-semibold text-emerald-300 tabular-nums">
+            {savings.saved}
+          </p>
         </div>
       </section>
 
@@ -132,10 +150,14 @@ export function Results({
           return (
             <li
               key={`${itemIdx}-${position}`}
-              className="flex min-w-0 items-start justify-between gap-3 rounded-xl border border-slate-800/90 bg-slate-900/60 px-3.5 py-3"
+              className="flex min-w-0 items-start justify-between gap-3 rounded-xl border border-slate-700/60 bg-[#171d29]/90 px-3.5 py-3"
             >
               <div className="flex min-w-0 items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-800 font-mono text-xs font-bold text-slate-200">
+                <span
+                  className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold tabular-nums ${rankBadgeClass(
+                    position
+                  )}`}
+                >
                   {position + 1}
                 </span>
                 <span className="min-w-0 break-words text-sm font-medium leading-snug text-slate-100 sm:text-base">
@@ -146,12 +168,12 @@ export function Results({
               {(isClose || isTie) && (
                 <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
                   {isClose && (
-                    <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/30">
+                    <span className="rounded-md bg-amber-400/15 px-2 py-0.5 text-xs font-medium text-amber-200 ring-1 ring-amber-300/30">
                       Close call
                     </span>
                   )}
                   {isTie && (
-                    <span className="rounded-md bg-slate-700/60 px-2 py-0.5 text-[11px] font-semibold text-slate-300 ring-1 ring-slate-600">
+                    <span className="rounded-md bg-slate-700/60 px-2 py-0.5 text-xs font-medium text-slate-200 ring-1 ring-slate-600/80">
                       Tie
                     </span>
                   )}
@@ -167,40 +189,44 @@ export function Results({
           <button
             type="button"
             onClick={onUndoLast}
-            className="min-h-[48px] rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-semibold text-slate-200 hover:border-slate-700"
+            className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-700/70 bg-[#171d29] px-3 text-sm font-medium text-slate-200 hover:border-slate-500"
           >
-            Undo Last Pick
+            <UndoIcon />
+            <span>Undo Last Pick</span>
           </button>
         )}
 
         <button
           type="button"
           onClick={handleCopyMarkdown}
-          className="min-h-[48px] rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-semibold text-slate-200 hover:border-slate-700"
+          className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-teal-400/30 bg-teal-500/10 px-3 text-sm font-medium text-teal-200 hover:bg-teal-500/20"
         >
-          Copy Markdown
+          <CopyIcon />
+          <span>Copy Markdown</span>
         </button>
 
         <button
           type="button"
           onClick={handleShareLink}
-          className="min-h-[48px] rounded-xl bg-sky-500 px-3 text-sm font-bold text-slate-950 hover:bg-sky-400"
+          className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-3 text-sm font-semibold text-white hover:bg-indigo-400"
         >
-          Share Link
+          <ShareIcon />
+          <span>Share Link</span>
         </button>
 
         <button
           type="button"
           onClick={onRerank}
-          className="min-h-[48px] rounded-xl border border-violet-500/40 bg-violet-500/15 px-3 text-sm font-semibold text-violet-200 hover:bg-violet-500/25"
+          className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-orange-300/30 bg-orange-400/10 px-3 text-sm font-medium text-orange-200 hover:bg-orange-400/20"
         >
-          Re-rank this list
+          <RestartIcon />
+          <span>Re-rank this list</span>
         </button>
 
         <button
           type="button"
           onClick={onNewList}
-          className="min-h-[48px] rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-semibold text-slate-300 hover:border-slate-700"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-700/70 bg-[#171d29] px-3 text-sm font-medium text-slate-300 hover:border-slate-500"
         >
           New List
         </button>

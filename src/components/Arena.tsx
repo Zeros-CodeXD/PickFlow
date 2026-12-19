@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { ChoiceSide, CurrentMatchup, MergeRankState } from '../engine/mergeRank.ts';
+import {
+  ArrowRightIcon,
+  BrandMark,
+  CloseCallIcon,
+  RestartIcon,
+  SoundOffIcon,
+  SoundOnIcon,
+  TieIcon,
+  UndoIcon,
+} from './Icons.tsx';
 
 interface ArenaProps {
   state: MergeRankState;
@@ -148,23 +158,27 @@ export function Arena({
     <div className="arena-shell mx-auto flex w-full max-w-5xl flex-col justify-between overflow-x-hidden px-3 py-3 sm:px-6 sm:py-5">
       <header className="shrink-0 pb-3">
         <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-semibold text-slate-200 sm:text-base">
-              {state.title || 'PickFlow Priority'}
-            </h1>
-            <p className="text-xs font-medium text-slate-400">
-              Decision {currentDecision} of max {state.maxComparisons}
-            </p>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandMark className="h-8 w-8 shrink-0" />
+            <div className="min-w-0">
+              <h1 className="truncate text-sm font-semibold text-slate-100 sm:text-base">
+                {state.title || 'PickFlow Priority'}
+              </h1>
+              <p className="text-xs text-slate-400 tabular-nums">
+                Decision {currentDecision} of max {state.maxComparisons}
+              </p>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={onToggleMute}
             aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/90 px-3 text-xs font-semibold text-slate-300 hover:border-slate-700 hover:text-white"
+            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-700/70 bg-[#171d29] px-3 text-sm font-medium text-slate-200 hover:border-slate-500 hover:text-white"
           >
-            <span>{muted ? 'Muted' : 'Sound'}</span>
-            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+            <span className="hidden sm:inline">{muted ? 'Muted' : 'Sound'}</span>
+            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-300">
               M
             </kbd>
           </button>
@@ -175,10 +189,10 @@ export function Arena({
           aria-valuenow={progressPct}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-800"
+          className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800/90"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-sky-400 to-violet-400 transition-[width] duration-150"
+            className="h-full rounded-full bg-gradient-to-r from-teal-400 via-indigo-400 to-orange-300 transition-[width] duration-150"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -189,23 +203,24 @@ export function Arena({
           type="button"
           onClick={() => handlePick('left')}
           aria-label={`Choose option A: ${matchup.leftText}`}
-          className="pf-card group flex min-h-[132px] min-w-0 flex-col justify-between rounded-2xl border border-sky-500/35 bg-[#0f172a] p-4 text-left hover:border-sky-400 sm:p-6"
+          className="pf-card group flex min-h-[132px] min-w-0 flex-col justify-between rounded-2xl border border-teal-400/30 bg-gradient-to-br from-[#13252b] to-[#141d29] p-5 text-left hover:border-teal-300/70 sm:p-7"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-lg bg-sky-500/15 px-2.5 py-1 text-xs font-bold tracking-wide text-sky-300">
-              OPTION A
+            <span className="inline-flex items-center rounded-lg bg-teal-400/15 px-2.5 py-1 text-xs font-semibold text-teal-200">
+              Option A
             </span>
-            <span className="kbd-hint items-center gap-1 rounded-md border border-slate-700 bg-slate-900/90 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+            <span className="kbd-hint items-center gap-1 rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-xs text-slate-300">
               A / ←
             </span>
           </div>
 
-          <p className="my-auto min-w-0 break-words py-2 text-lg font-bold leading-snug text-slate-50 sm:text-2xl">
+          <p className="my-auto min-w-0 break-words py-2 text-lg font-semibold leading-snug text-slate-50 sm:text-2xl">
             {matchup.leftText}
           </p>
 
-          <span className="text-xs font-semibold text-sky-300/90 group-hover:text-sky-200">
-            Tap to prioritize →
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 group-hover:text-teal-200">
+            <span>Choose this option</span>
+            <ArrowRightIcon className="h-4 w-4" />
           </span>
         </button>
 
@@ -213,23 +228,24 @@ export function Arena({
           type="button"
           onClick={() => handlePick('right')}
           aria-label={`Choose option B: ${matchup.rightText}`}
-          className="pf-card group flex min-h-[132px] min-w-0 flex-col justify-between rounded-2xl border border-violet-500/35 bg-[#191229] p-4 text-left hover:border-violet-400 sm:p-6"
+          className="pf-card group flex min-h-[132px] min-w-0 flex-col justify-between rounded-2xl border border-orange-300/30 bg-gradient-to-br from-[#281b1e] to-[#1c1a27] p-5 text-left hover:border-orange-300/70 sm:p-7"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-lg bg-violet-500/15 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-300">
-              OPTION B
+            <span className="inline-flex items-center rounded-lg bg-orange-300/15 px-2.5 py-1 text-xs font-semibold text-orange-200">
+              Option B
             </span>
-            <span className="kbd-hint items-center gap-1 rounded-md border border-slate-700 bg-slate-900/90 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+            <span className="kbd-hint items-center gap-1 rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-xs text-slate-300">
               B / →
             </span>
           </div>
 
-          <p className="my-auto min-w-0 break-words py-2 text-lg font-bold leading-snug text-slate-50 sm:text-2xl">
+          <p className="my-auto min-w-0 break-words py-2 text-lg font-semibold leading-snug text-slate-50 sm:text-2xl">
             {matchup.rightText}
           </p>
 
-          <span className="text-xs font-semibold text-violet-300/90 group-hover:text-violet-200">
-            Tap to prioritize →
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-orange-200 group-hover:text-orange-100">
+            <span>Choose this option</span>
+            <ArrowRightIcon className="h-4 w-4" />
           </span>
         </button>
       </main>
@@ -240,10 +256,11 @@ export function Arena({
             type="button"
             disabled={state.history.length === 0}
             onClick={handleUndoClick}
-            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-semibold text-slate-200 hover:border-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-700/70 bg-[#171d29] px-3 text-sm font-medium text-slate-200 hover:border-slate-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
+            <UndoIcon />
             <span>Undo</span>
-            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-300">
               Z
             </kbd>
           </button>
@@ -252,14 +269,15 @@ export function Arena({
             type="button"
             aria-pressed={isCloseCall}
             onClick={() => setIsCloseCall((prev) => !prev)}
-            className={`inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold ${
+            className={`inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-medium ${
               isCloseCall
-                ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                : 'border-slate-800 bg-slate-900 text-slate-200 hover:border-slate-700'
+                ? 'border-amber-300/80 bg-amber-400/18 text-amber-200'
+                : 'border-slate-700/70 bg-[#171d29] text-slate-200 hover:border-amber-300/50'
             }`}
           >
+            <CloseCallIcon />
             <span>Close Call</span>
-            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-300">
               T
             </kbd>
           </button>
@@ -267,22 +285,24 @@ export function Arena({
           <button
             type="button"
             onClick={handleTie}
-            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-semibold text-slate-200 hover:border-slate-700"
+            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-700/70 bg-[#171d29] px-3 text-sm font-medium text-slate-200 hover:border-indigo-300/50"
           >
-            Can&apos;t Decide
+            <TieIcon />
+            <span>Can&apos;t Decide</span>
           </button>
 
           <button
             type="button"
             onClick={handleRestartClick}
-            className={`inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold ${
+            className={`inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-medium ${
               restartArmed
-                ? 'border-rose-400 bg-rose-500/20 text-rose-200'
-                : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+                ? 'border-rose-400/80 bg-rose-500/20 text-rose-200'
+                : 'border-slate-700/70 bg-[#171d29] text-slate-300 hover:border-rose-400/40'
             }`}
           >
+            <RestartIcon />
             <span>{restartArmed ? 'Confirm?' : 'Restart'}</span>
-            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            <kbd className="kbd-hint rounded bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-300">
               R
             </kbd>
           </button>

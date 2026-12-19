@@ -2,19 +2,29 @@
 
 :root {
   color-scheme: dark;
-  --pf-bg: #080a0f;
-  --pf-surface: #11151f;
-  --pf-card-a: #121a2b;
-  --pf-card-b: #1b1426;
+  --pf-bg: #10141c;
+  --pf-surface: #171d29;
+  --pf-border: rgba(148, 163, 184, 0.16);
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--pf-bg);
-  color: #f8fafc;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-image:
+    radial-gradient(640px circle at 12% 8%, rgba(45, 212, 191, 0.095), transparent 60%),
+    radial-gradient(560px circle at 88% 92%, rgba(244, 132, 95, 0.085), transparent 60%),
+    radial-gradient(520px circle at 55% 0%, rgba(129, 140, 248, 0.085), transparent 58%),
+    radial-gradient(rgba(226, 232, 240, 0.055) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+  background-attachment: fixed;
+  color: #f1f5f9;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -42,7 +52,14 @@ button,
 input,
 textarea,
 select {
+  font-family: inherit;
   font-size: 16px;
+}
+
+.pf-panel {
+  background-color: rgba(23, 29, 41, 0.88);
+  border: 1px solid var(--pf-border);
+  box-shadow: 0 12px 32px rgba(4, 7, 14, 0.28);
 }
 
 /* Show desktop keybind hints only on fine-pointer devices */
@@ -60,6 +77,7 @@ select {
 .pf-card {
   transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 140ms ease;
   will-change: transform, opacity;
+  box-shadow: 0 10px 28px rgba(4, 7, 14, 0.26);
 }
 
 .pf-card:active {

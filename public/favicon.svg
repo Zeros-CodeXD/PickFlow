@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#080a0f"/>
-  <rect x="6" y="12" width="24" height="40" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-  <rect x="34" y="12" width="24" height="40" rx="7" fill="#191229" stroke="#a78bfa" stroke-width="2.5"/>
-  <text x="18" y="38" text-anchor="middle" fill="#38bdf8" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800">A</text>
-  <text x="46" y="38" text-anchor="middle" fill="#a78bfa" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800">B</text>
+  <defs>
+    <linearGradient id="pfGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="52%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f4845f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#pfGrad)"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="#131924"/>
+  <rect x="12" y="15" width="18" height="34" rx="6" fill="#152b31" stroke="#5eead4" stroke-width="2.4"/>
+  <rect x="34" y="15" width="18" height="34" rx="6" fill="#2c1d1f" stroke="#f5a087" stroke-width="2.4"/>
+  <path d="M17.5 32.5L20 35L24.5 29.5" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="32" r="3.4" fill="#f5a087"/>
 </svg>

@@ -1,16 +1,18 @@
 import { useMemo } from 'react';
 import { MAX_ITEMS, MIN_ITEMS, sanitizeItems } from '../engine/mergeRank.ts';
+import { ArrowRightIcon, BrandMark, SoundOffIcon, SoundOnIcon } from './Icons.tsx';
 
 interface PresetOption {
   readonly id: string;
   readonly label: string;
   readonly title: string;
   readonly items: ReadonlyArray<string>;
+  readonly chipClass: string;
 }
 
 const SAMPLE_LIST: PresetOption = {
   id: 'sample',
-  label: 'Try Sample',
+  label: 'Try Sample (6 items)',
   title: 'Friday Night Priority',
   items: [
     'Finish core feature PR',
@@ -20,6 +22,8 @@ const SAMPLE_LIST: PresetOption = {
     'Watch a sci-fi film',
     'Plan Saturday deep work',
   ],
+  chipClass:
+    'border-indigo-400/35 bg-indigo-500/15 text-indigo-200 hover:bg-indigo-500/25',
 };
 
 const PRESETS: ReadonlyArray<PresetOption> = [
@@ -35,6 +39,8 @@ const PRESETS: ReadonlyArray<PresetOption> = [
       'OS thread locks',
       'HTTP/2 & TLS',
     ],
+    chipClass:
+      'border-teal-400/25 bg-teal-500/10 text-teal-200 hover:border-teal-400/45 hover:bg-teal-500/15',
   },
   {
     id: 'hackathon',
@@ -48,6 +54,8 @@ const PRESETS: ReadonlyArray<PresetOption> = [
       'Unit test coverage',
       '60s live demo script',
     ],
+    chipClass:
+      'border-orange-300/25 bg-orange-400/10 text-orange-200 hover:border-orange-300/45 hover:bg-orange-400/15',
   },
   {
     id: 'weekend',
@@ -61,6 +69,8 @@ const PRESETS: ReadonlyArray<PresetOption> = [
       'Clean desk & setup',
       'Board games with friends',
     ],
+    chipClass:
+      'border-emerald-400/25 bg-emerald-500/10 text-emerald-200 hover:border-emerald-400/45 hover:bg-emerald-500/15',
   },
 ];
 
@@ -104,42 +114,39 @@ export function Home({
   };
 
   return (
-    <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col px-4 py-5 sm:px-6 sm:py-8">
-      <header className="mb-5 flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300 ring-1 ring-sky-400/30">
-              PF
-            </span>
-            <h1 className="truncate text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-9">
+      <header className="mb-6 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <BrandMark className="h-10 w-10 shrink-0" />
+          <div className="min-w-0">
+            <h1 className="truncate text-xl font-semibold text-slate-50 sm:text-2xl">
               PickFlow
             </h1>
+            <p className="text-sm text-slate-400">
+              Rank 3–16 choices in seconds with simple head-to-head picks.
+            </p>
           </div>
-          <p className="mt-1 text-sm text-slate-400">
-            Rank 3–16 choices in seconds with fast A-vs-B pairwise picks.
-          </p>
         </div>
 
         <button
           type="button"
           onClick={onToggleMute}
           aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-          className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 px-3 text-xs font-semibold text-slate-300 hover:border-slate-700 hover:text-white"
+          className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-700/70 bg-[#171d29] px-3.5 text-sm font-medium text-slate-200 hover:border-slate-500/80 hover:text-white"
         >
-          {muted ? 'Muted' : 'Sound'}
+          {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+          <span className="hidden sm:inline">{muted ? 'Muted' : 'Sound'}</span>
         </button>
       </header>
 
       {hasResumeDraft && (
         <section
           aria-label="Unfinished ranking session"
-          className="mb-5 rounded-2xl border border-sky-500/35 bg-sky-950/35 p-4"
+          className="mb-5 rounded-2xl border border-teal-400/30 bg-[#13252a] p-4"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
-                Session in progress
-              </p>
+              <p className="text-xs font-medium text-teal-300">Session in progress</p>
               <p className="mt-0.5 truncate text-sm font-medium text-slate-100">
                 {resumeTitle || 'Untitled ranking'} ({resumeCount} items · {resumeProgress})
               </p>
@@ -148,14 +155,14 @@ export function Home({
               <button
                 type="button"
                 onClick={onResume}
-                className="min-h-[48px] rounded-xl bg-sky-500 px-4 text-sm font-semibold text-slate-950 hover:bg-sky-400"
+                className="min-h-[48px] rounded-xl bg-teal-400 px-4 text-sm font-semibold text-slate-950 hover:bg-teal-300"
               >
                 Resume
               </button>
               <button
                 type="button"
                 onClick={onDiscardDraft}
-                className="min-h-[48px] rounded-xl border border-slate-700 bg-slate-900 px-4 text-sm font-medium text-slate-300 hover:border-slate-600 hover:text-white"
+                className="min-h-[48px] rounded-xl border border-slate-600/70 bg-[#171d29] px-4 text-sm font-medium text-slate-200 hover:border-slate-500 hover:text-white"
               >
                 Start Over
               </button>
@@ -164,14 +171,14 @@ export function Home({
         </section>
       )}
 
-      <main className="flex flex-1 flex-col gap-4 rounded-2xl border border-slate-800/90 bg-slate-900/60 p-4 sm:p-5">
+      <main className="pf-panel flex flex-1 flex-col gap-4 rounded-2xl p-4 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => loadPreset(SAMPLE_LIST)}
-            className="min-h-[48px] rounded-xl bg-violet-500/20 px-4 text-sm font-semibold text-violet-200 ring-1 ring-violet-400/40 hover:bg-violet-500/30"
+            className={`min-h-[48px] rounded-xl border px-4 text-sm font-medium ${SAMPLE_LIST.chipClass}`}
           >
-            Try Sample (6 items)
+            {SAMPLE_LIST.label}
           </button>
 
           {PRESETS.map((preset) => (
@@ -179,7 +186,7 @@ export function Home({
               key={preset.id}
               type="button"
               onClick={() => loadPreset(preset)}
-              className="min-h-[48px] rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 text-sm font-medium text-slate-300 hover:border-slate-700 hover:text-white"
+              className={`min-h-[48px] rounded-xl border px-3.5 text-sm font-medium ${preset.chipClass}`}
             >
               {preset.label}
             </button>
@@ -187,8 +194,8 @@ export function Home({
         </div>
 
         <div>
-          <label htmlFor="pf-title" className="mb-1.5 block text-xs font-medium text-slate-400">
-            List title (optional)
+          <label htmlFor="pf-title" className="mb-1.5 block text-sm font-medium text-slate-300">
+            List title <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <input
             id="pf-title"
@@ -197,18 +204,18 @@ export function Home({
             maxLength={80}
             onChange={(e) => onTitleChange(e.target.value)}
             placeholder="e.g., Q4 Sprint Priorities"
-            className="min-h-[48px] w-full rounded-xl border border-slate-800 bg-slate-950/90 px-3.5 py-2.5 text-base text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+            className="min-h-[48px] w-full rounded-xl border border-slate-700/80 bg-[#10141c] px-3.5 py-2.5 text-base text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
           />
         </div>
 
         <div className="flex flex-1 flex-col">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="pf-items" className="text-xs font-medium text-slate-400">
+            <label htmlFor="pf-items" className="text-sm font-medium text-slate-300">
               One option per line ({MIN_ITEMS}–{MAX_ITEMS} items)
             </label>
             <span
-              className={`text-xs font-medium ${
-                analysis.valid ? 'text-emerald-400' : 'text-slate-400'
+              className={`text-sm font-medium tabular-nums ${
+                analysis.valid ? 'text-emerald-300' : 'text-slate-400'
               }`}
             >
               {analysis.items.length}/{MAX_ITEMS} valid
@@ -226,11 +233,11 @@ export function Home({
             value={rawText}
             onChange={(e) => onTextChange(e.target.value)}
             placeholder={'Option A\nOption B\nOption C\nOption D'}
-            className="min-h-[190px] w-full flex-1 resize-y rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 text-base leading-relaxed text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+            className="min-h-[190px] w-full flex-1 resize-y rounded-xl border border-slate-700/80 bg-[#10141c] p-3.5 text-base leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
           />
 
           {!analysis.valid && rawText.trim().length > 0 && (
-            <p className="mt-2 text-xs font-medium text-amber-400">{analysis.error}</p>
+            <p className="mt-2 text-sm text-amber-300">{analysis.error}</p>
           )}
         </div>
 
@@ -238,9 +245,10 @@ export function Home({
           type="button"
           disabled={!analysis.valid}
           onClick={onStart}
-          className="min-h-[52px] w-full rounded-xl bg-sky-500 px-5 text-base font-bold text-slate-950 hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 text-base font-semibold text-white hover:bg-indigo-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
         >
-          Start Ranking
+          <span>Start Ranking</span>
+          <ArrowRightIcon className="h-4 w-4" />
         </button>
       </main>
     </div>
